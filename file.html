@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <title>Maths Style Boxes</title>
+
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display:  flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(160deg, rgb(87, 87, 245),rgb(240, 85, 240));
+        }
+
+        .box-group{
+           gap: 25px;
+           display: flex; 
+        }
+
+        .green-box{
+            width: 150px;
+            height: 150px;
+            background: green;
+            border-radius:  12px;
+            border: 3px solid black;
+            box-shadow: 4px 4px 0px #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .red-box{
+            width: 140px;
+            height: 140px;
+            background: red;
+            border: 3px solid black;
+            border-radius: 12px;
+            box-shadow: 4px 4px 0px #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .purple-box{
+            width: 130px;
+            height: 130px;
+            background: purple;
+            border: 3px solid black;
+            border-radius: 12px;
+            box-shadow: 4px 4px 0px #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+
+        }
+
+        .math-box:active{
+            transform: scale(0.9);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box-group">
+        <div class="green-box" id="bi">Green-box</div>
+        <div class="red-box" id="b2">Red-box</div>
+        <div class="purple-box" id="b3">Purple-box</div><br>
+    </div>
+    <div>
+        <form>
+            <p>
+                Hello Friends My self Mr. Ganesh Kumawat <br> From Kuchaman-City (Nagaur)
+            </p>
+        </form>
+    </div>
+    <!-- <p>
+        hello friends my self ganesh kumawat
+    </p> -->
+    <script>
+        $(function(){
+           
+            $("p").click(function(){
+                $(this).slideup(9000);
+
+            });
+            $("#content").append("<p>This is a dynamically added paragraph.</p>");
+
+            // delegated events
+
+        });
+    </script>
+
+</body>
+</html>

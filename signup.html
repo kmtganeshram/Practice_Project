@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <title>Signup Page</title>
+
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, blue, purple, lightblue);
+        }
+
+        .SignUp{
+            width: 350px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        h2{
+            color: rgb(48, 20, 20);
+            margin-bottom: 20px;
+            font-size: 40px;
+        }
+
+        input{
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button{
+            width: 100%;
+            padding: 12px;
+            background: blueviolet;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover{
+            background: rgb(102, 28, 170);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="SignUp">
+        <h2>Sign-Up</h2>
+
+        <form id="signupForm">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="text" id="contact" placeholder="Contact" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <input type="password" id="confirmpassword" placeholder="confirmpassword" required>
+            <button type="submit">Signup</button>
+        </form>
+    </div> 
+
+    <script>
+        $(document).ready(function(){
+            
+            $("#signupForm").submit(function(event){
+                event.preventDefault();
+
+                var username = $("#username").val().trim();
+                var email = $("#email").val().trim();
+                var contact = $("#contact").val().trim();
+                var password = $("#password").val().trim(); // FIXED
+                var confirmpassword = $("#confirmpassword").val().trim();
+
+                localStorage.setItem("email", email);
+                localStorage.setItem("password", password);
+
+                 // --- PASSWORD VALIDATION ---
+                if (password !== confirmpassword) {
+                    alert("Passwords do not match!");
+                    return; // Stop signup
+                }
+
+                // --- EMPTY FIELDS CHECK ---
+                if(!username || !email || !contact || !password || !confirmpassword){
+                    alert("Please fill all details!");
+                    return;
+                }
+
+                // --- PASSWORD VALIDATION ---
+                    if (password.length < 6) {
+                    alert("Password at least 6 digits!");
+                    return;
+                }
+                alert("Signup Successful!");
+                window.location.href = "login.html";
+            });
+
+        });
+    </script>
+
+</body>
+</html>
